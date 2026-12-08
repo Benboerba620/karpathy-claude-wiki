@@ -20,6 +20,17 @@
 
 ---
 
+## 回答问题：先查知识库
+
+用户在这个项目里提问（不只是 ingest 时），**每次先查 `wiki/` 再回答**：
+
+1. 先列 `wiki/entities/`、`wiki/concepts/` 的目录，再用问题里的公司名、关键词在 `wiki/` 里全文搜索，找到相关页面。
+2. 读相关的 `entities/*/profile.md`、`concepts/*.md`，需要细节再读它们链接的 `sources/` 摘要；只有摘要不够时才打开 `raw/` 原文。
+3. 回答里写明用了哪几页（`[[wikilinks]]`）。知识库里没有的内容要说「知识库里没有」，再用自己的知识或上网补，并分开标出。
+4. 问答中得出的新结论，按 Protocol 4 问用户要不要沉淀进 wiki。
+
+---
+
 ## Protocol 1 - Ingest
 
 **Trigger**: 用户把文件放进 `wiki/raw/` 并说“ingest this”，或粘贴内容并要求“ingest this into the wiki”，或明确要求扫描可选外部 inbox（如 Obsidian `Clippings`）。

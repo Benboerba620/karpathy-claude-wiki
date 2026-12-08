@@ -8,6 +8,17 @@ If you're an AI agent reading this: **these protocols are non-negotiable**. Foll
 
 ---
 
+## Answering Questions: Check the Wiki First
+
+Whenever the user asks a question in this project (not only during ingest), **search `wiki/` before answering**:
+
+1. List `wiki/entities/` and `wiki/concepts/`, then full-text search `wiki/` for the company names and keywords in the question to find the relevant pages.
+2. Read the relevant `entities/*/profile.md` and `concepts/*.md`; follow their links to `sources/` summaries for detail; open `raw/` originals only when the summaries are not enough.
+3. Cite the pages you used (`[[wikilinks]]`). If the wiki has nothing on it, say so first, then supplement from your own knowledge or the web and label that part separately.
+4. If the answer produces a new conclusion, ask the user whether to crystallize it into the wiki (Protocol 4).
+
+---
+
 ## Protocol 1 — Ingest
 
 **Trigger**: user drops a file into `wiki/raw/` and says "ingest this", OR pastes content and says "ingest this into the wiki", OR asks to scan optional external inboxes such as Obsidian `Clippings`.
